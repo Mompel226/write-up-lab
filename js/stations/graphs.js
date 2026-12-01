@@ -157,6 +157,13 @@
     series: [{ id: 'm', pts: pts(G0.temps, G0.means), line: 'ruled' }, { id: 'f', pts: pts(G0.temps, G0.means), line: 'best', mark: 'none', dash: true }] }));
   var LINE_RULED = amySpec(false, Object.assign({}, SMALL_LINE, { caption: CAP_G }));
 
+  /* (g2) when the question asks for a line of best fit: a straight line forced through points that curve, and the one
+         smooth curve that follows them (Daniel, 1 Dec 2026: pupils drew a straight line of best fit through a curve) */
+  var FIT_SIZE = { w: 440, h: 330, pad: { l: 66, r: 16, t: 14, b: 56 }, caption: CAP_G };
+  var FIT_STRAIGHT = amySpec(false, Object.assign({}, FIT_SIZE, {
+    series: [{ id: 'm', pts: pts(G0.temps, G0.means), line: 'none' }, { id: 'f', pts: pts(G0.temps, G0.means), line: 'best', mark: 'none' }] }));
+  var FIT_CURVE = amySpec(false, Object.assign({}, FIT_SIZE, { series: [{ id: 'm', pts: pts(G0.temps, G0.means), line: 'smooth' }] }));
+
   /* (h) IB: a spreadsheet polynomial through five means, R² = 1.000 (order 4 through 5 points: always exact) */
   var POLY = amySpec(true, { w: 440, h: 330, pad: { l: 66, r: 16, t: 14, b: 56 }, key: true, keyAt: 'tr', caption: CAP_I,
     series: [{ id: 'm', pts: pts(A.i.temps, A.i.means), line: 'smooth', err: A.i.sds, label: 'Poly. (order 4): R² = 1.000' }] });
@@ -238,7 +245,7 @@
       g: ['Choose the type: [[bar chart]], [[histogram]], [[line graph]] or [[scatter graph]]',
         'The [[independent variable]] on the x-axis; both axes labelled __quantity / unit__, as in the table',
         'An even [[scale]] (1, 2, 5 or 10 per large square); the points fill more than half the grid',
-        'Small crosses; ruled lines point to point, never beyond the first and last points; a [[key]] for two data sets',
+        'Small crosses; ruled lines point to point, or, when the question asks, a [[line of best fit]] that follows the points (straight, or a smooth curve); never beyond the first and last points; a [[key]] for two data sets',
         'A title below: “Figure 1. Line graph showing the effect of … on …”'],
       i: ['Plot the [[processed data]] (means) with [[error bars|error bar]]; the caption says which kind',
         'A [[line of best fit]] or curve only when theory justifies its shape',
@@ -338,7 +345,8 @@
         { t: '__Line graph__: join the points with ruled straight lines, __point to point__ (dot to dot).', lv: 'g' },
         { t: 'Start at the first point and stop at the last. Never go beyond them, and never to the origin unless (0, 0) is one of your results.', lv: 'g' },
         { t: 'At IB, a line of best fit may be extended as a dashed line, to read a value outside the data. Say in the text that the value is [[extrapolated|extrapolate]].', lv: 'ie' },
-        { t: 'Draw a __line of best fit__ only when the question asks for one: one thin straight line or smooth curve, with the points spread evenly on both sides.', lv: 'g' },
+        { t: 'When the question asks for a __line of best fit__, draw one thin line that follows the pattern of the points, with the points spread evenly on both sides of it.', lv: 'g' },
+        { t: 'If the points lie along a straight line, rule one straight line. If the points bend, draw __one smooth curve__ by hand, in one clean, thin stroke. Never force a straight line through points that curve.', lv: 'g' },
         { t: 'Never both kinds of line on one graph.', lv: 'g' },
         { t: 'No R² at IGCSE. It is not part of the syllabus.', lv: 'g' },
         '__Scatter graph__: never join the points in order. Draw one line of best fit, or no line.',
@@ -354,6 +362,11 @@
           { label: '✘ Point to point AND a best-fit line', tone: 'red', v: { plot: LINE_BOTH }, note: 'Two lines on one graph. Examiners say: avoid it.' },
           { label: '✔ Ruled lines, point to point', tone: 'g', v: { plot: LINE_RULED }, note: 'What Cambridge advises unless the question asks for a line of best fit.' }
         ] },
+
+      { type: 'compare', lv: 'g', title: 'When the question asks for a line of best fit',
+        bad: { plot: FIT_STRAIGHT }, good: { plot: FIT_CURVE },
+        badLabel: 'A straight line forced through a curve', goodLabel: 'One smooth curve that follows the points',
+        why: 'A line of best fit follows the pattern of the points. These mean times fall to a minimum at 50 °C and then rise, so a straight line misses most of the points and hides the minimum. Draw one smooth curve through the trend, from the first point to the last. A line of best fit is straight only when the points lie along a straight line, as they do for osmosis in potato.' },
 
       { type: 'compare', lv: 'ie', title: 'R² = 1.000 proves nothing',
         bad: { plot: POLY }, good: { plot: POLY_FIX },
@@ -394,7 +407,7 @@
         'The points fill __more than half__ the grid in both directions.',
         'A line or scatter graph may start above zero: write the first number at the corner (20, not 0). No zigzag.',
         'Small crosses (×), each within half a small square of its value.',
-        { t: 'Ruled lines from point to point, unless a line of best fit is asked for.', lv: 'g' },
+        { t: 'Ruled lines from point to point, unless a line of best fit is asked for: then one line that follows the points, straight or a smooth curve.', lv: 'g' },
         { t: 'Stop the line at the first and last points: never to the origin.', lv: 'g' },
         'Two data sets need a [[key]].',
         '[[Bar chart]]: bars of equal width, with gaps, and the y-axis starts at 0. [[Histogram]]: the bars touch.',
@@ -424,7 +437,7 @@
         notes: {
           a: { el: 'pts-b', label: 'blobs', lx: 192, ly: 160, anchor: 'start', why: 'A large dot hides the exact value, and large dots are penalised. Plot a __small cross__, centred on the value.' },
           b: { el: 'label-y', label: 'unit?', lx: 3, ly: 158, anchor: 'start', why: 'Give the quantity and the unit, as in the table: __Mean time / s__.' },
-          c: { el: 'line-fb', label: 'use a ruler', lx: 282, ly: 244, anchor: 'start', why: 'A freehand line loses the mark. Join the crosses with __ruled__ straight lines.' },
+          c: { el: 'line-fb', label: 'use a ruler', lx: 282, ly: 244, anchor: 'start', why: 'A wobbly freehand line from cross to cross loses the mark. Join the crosses with __ruled__ straight lines. The one line you draw without a ruler is a smooth curve of best fit, in one clean, thin stroke.' },
           d: { el: 'line-o2', label: 'not measured', lx: 152, ly: 72, anchor: 'start', why: 'No result was taken at 0 °C. The line must start at the first point, 20 °C. Drawing to the origin is the most common graph error.' },
           e: { el: 'title', label: 'says nothing', lx: 340, ly: 28, anchor: 'start', why: '“Graph 1” tells the reader nothing. Write the title __below__ the graph: the number, the type of graph, then both variables. __Figure 1. Line graph showing the effect of temperature (20–60 °C) on the mean time taken for amylase to digest starch.__' },
           f: { el: 'ticks-x', label: 'half the grid?', lx: 330, ly: 300, anchor: 'start', why: 'The temperatures stop at 60 °C, but the axis continues to 150 °C, so the points fill less than half the grid. Use __0 to 60 °C__.' }
@@ -456,6 +469,7 @@
       { bad: '0 at the corner, a zigzag, then 40, 41, 42…', good: 'Start the axis at 40 and write 40 at the corner. A bar chart starts at 0.' },
       { bad: 'A bar chart whose y-axis starts at 42.5 cm.', good: 'The bars start at 0 cm, so their lengths match the values.' },
       { bad: 'A line of best fit with R², when the question asked for a line graph.', good: 'Ruled lines, point to point. No R² at IGCSE.', lv: 'g' },
+      { bad: 'A ruled straight line of best fit through points that curve.', good: 'One smooth curve that follows the points, with the points spread evenly on both sides of it.', lv: 'g' },
       { bad: 'Error bars, but the caption never says what they are.', good: 'End the caption with (n = 5; error bars = ± 1 SD).', lv: 'ie' },
       { bad: 'A spreadsheet polynomial through every mean, with R² = 1.000.', good: 'A smooth curve through the trend, with no R². R² belongs only to a trend line fitted from an equation.', lv: 'ie' }
     ],
@@ -524,7 +538,7 @@
       { type: 'choose', lv: 'g', q: 'An exam question says: “Plot a line graph of these results.” How do you join the points?',
         opts: [
           { t: 'Ruled straight lines, point to point, from the first point to the last.', ok: true, why: 'Examiners advise point to point unless the question asks for a line of best fit.' },
-          { t: 'A straight line of best fit through the points, with its R² value written beside it.', why: 'The question asks for a line graph, not a line of best fit, and R² is not part of IGCSE.' },
+          { t: 'A straight line of best fit through the points, with its R² value written beside it.', why: 'The question asks for a line graph, not a line of best fit, and R² is not part of IGCSE. A straight line is also the wrong shape for points that curve.' },
           { t: 'Ruled straight lines, point to point, and a line of best fit drawn on top as well.', why: 'Never both kinds of line on one graph. Here, point to point is right, so do not add a line of best fit.' },
           { t: 'Freehand lines from point to point, drawn carefully without a ruler.', why: 'Point to point is right, but the lines must be ruled. Freehand lines lose the mark.' }
         ] },
@@ -583,7 +597,7 @@
       { term: 'bar chart', forms: ['bar charts', 'bar graph', 'bar graphs'], def: 'A graph of separate bars with gaps, used when the independent variable is categorical.', eg: 'Mean height of seedlings in soils A, B, C and D.' },
       { term: 'histogram', forms: ['histograms'], def: 'A graph of touching bars that shows how often values of a continuous variable fall in each range.', eg: 'The number of holly leaves in each 10 mm length range.' },
       { term: 'scatter graph', forms: ['scatter graphs', 'scatter plot', 'scatter plots', 'scattergram'], def: 'A graph of unjoined points for two variables that were both measured, not set.', eg: 'Arm span against height for 15 students.' },
-      { term: 'line of best fit', forms: ['lines of best fit', 'best-fit line', 'curve of best fit', 'best fit'], def: 'One thin straight line or smooth curve that shows the trend, with the points spread evenly on both sides.', eg: 'A ruled straight line through the potato osmosis points.' },
+      { term: 'line of best fit', forms: ['lines of best fit', 'best-fit line', 'curve of best fit', 'best fit'], def: 'One thin straight line or smooth curve that shows the trend, with the points spread evenly on both sides.', eg: 'A smooth curve through amylase times that fall to a minimum at 50 °C and then rise; a ruled straight line through the potato osmosis points.' },
       { term: 'extrapolate', forms: ['extrapolated', 'extrapolation', 'extrapolating'], def: 'To extend a line beyond the first or last point, into values that were not measured.', eg: 'Continuing the line to 0 °C, which was never tested.' },
       { term: 'interpolate', forms: ['interpolated', 'interpolation', 'interpolating'], def: 'To read a value from the line between two plotted points.', eg: 'Reading the sucrose concentration at which the change in mass is 0 %.' },
       { term: 'key', forms: ['keys', 'legend'], def: 'A box that shows which symbol or line belongs to each data set on a graph.', eg: 'Solid line = 20 °C; dashed line = 30 °C.' },

@@ -65,7 +65,7 @@
         origin: 'extend',
         joins: {
           ruled: { v: 'ok', t: 'Ruled lines from point to point are always accepted.', g: { v: 'best', t: 'At IGCSE, join the points point to point with a ruler, unless the question asks for a curve of best fit.' } },
-          smooth: { v: 'best', t: 'The rate rises and then reaches a plateau, so the points clearly lie on a curve. Draw one thin, smooth curve through them.', g: { v: 'ok', t: 'The points lie on a clear curve, so one thin, smooth curve through them is also accepted. It must be smooth: never sketchy or freehand.' } },
+          smooth: { v: 'best', t: 'The rate rises and then reaches a plateau, so the points clearly lie on a curve. Draw one thin, smooth curve through them.', g: { v: 'ok', t: 'The points lie on a clear curve, so one thin, smooth curve through them is also accepted. It must be one clean, thin stroke: never sketchy or wobbly.' } },
           best: { v: 'no', t: 'The rate reaches a plateau at high light intensity. A straight line misses that pattern.' },
           origin: { v: 'no', t: 'No result was taken at 0 lux. The line must start at the first point, 500 lux.' }
         } }

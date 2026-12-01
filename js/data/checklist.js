@@ -64,7 +64,7 @@
       { id: 'gscale', t: 'Scales rise in even steps (1, 2, 5 or 10 per large square) and the points fill more than half the grid in both directions.' },
       { id: 'gzero', t: 'A bar chart’s y-axis starts at 0. A line graph that starts above 0 has its first number at the corner, and no zigzag.' },
       { id: 'gpts', t: 'Points plotted as small crosses: never large dots.' },
-      { id: 'gline', lv: 'g', t: 'Points joined with ruled straight lines, point to point. A line of best fit only if the question asks for one, and never both. No R².' },
+      { id: 'gline', lv: 'g', t: 'Points joined with ruled straight lines, point to point. A line of best fit only if the question asks for one: it follows the points, straight or a smooth curve. Never both kinds of line. No R².' },
       { id: 'gext', lv: 'g', t: 'The line does not go beyond the first and last points.' },
       { id: 'gkey', t: 'A key if there is more than one set of data.' },
       { id: 'gcap', t: 'A numbered title below the graph, in one pattern: “Figure 1. Line graph showing the effect of [independent variable, with its range] on [dependent variable].”' },

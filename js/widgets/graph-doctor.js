@@ -38,7 +38,7 @@
       faults: [
         { k: 'unit', part: 'label-x', label: 'unit?', why: 'An axis label needs the quantity __and__ the unit, as in the table: Light intensity / lux.', fixed: 'The label now reads “Light intensity / lux”.' },
         { k: 'blobs', lv: 'g', part: 'points', label: 'blobs', why: 'A large dot hides the exact value, and large dots are penalised. Plot __small crosses__, each centred on its value.', fixed: 'Small crosses now mark the values.' },
-        { k: 'free', lv: 'g', part: 'lines', label: 'use a ruler', why: 'A freehand line loses the mark. Join the crosses with __ruled__ straight lines.', fixed: 'The lines are now ruled.' },
+        { k: 'free', lv: 'g', part: 'lines', label: 'use a ruler', why: 'A wobbly freehand line from cross to cross loses the mark. Join the crosses with __ruled__ straight lines. The one line you draw without a ruler is a smooth curve of best fit, in one clean, thin stroke.', fixed: 'The lines are now ruled.' },
         { k: 'origin', part: 'origin', label: 'not measured', why: 'No result was taken at 0 lux. Each line must start at its __first point__, 500 lux.', fixed: 'Both lines now start at 500 lux.' },
         { k: 'key', lv: 'g', part: 'key', label: 'key?', why: 'Two data sets need a __key__. Without one, a reader cannot tell 20 °C from 30 °C. A key is a Cambridge mark point.', fixed: 'A key now names each line.' },
         { k: 'scale', part: 'ticks-y', label: 'half the grid?', why: 'The highest point is 25, but the axis runs to 60, so the points fill less than half the grid. Use __0 to 30__, in 5s.', fixed: 'The y-axis now runs from 0 to 30.' },

@@ -405,7 +405,12 @@ Biology rules, taught on the Graphs page (rules block, the `axis-start` widget, 
   (0, 0)". An examiner report (0610 s21 Paper 51) accepts a clearly marked jump from 0, but we never draw one:
   **no zigzag anywhere on the site** except in a ✘ example (`axisBreak` is only for mistakes).
 - **The line, IGCSE:** ruled, point to point, first point to last; a line of best fit only when the question asks
-  (0610 w23 Paper 52 examiner report); never both kinds; no R² (not in the 0610 syllabus).
+  (0610 w23 Paper 52 examiner report); never both kinds; no R² (not in the 0610 syllabus). **A line of best fit
+  follows the points** (Daniel, 1 Dec 2026, after pupils ruled a straight line of best fit through a pulse-recovery
+  curve in the Topic 9–10 test): straight only when the points lie along a straight line, otherwise one smooth curve
+  drawn by hand in one clean, thin stroke (0610 syllabus p. 56: "a single, thin, smooth straight line or curve"; the
+  schemes credit a smooth curve). So no IGCSE page says only "use a ruler" or "never freehand" without that exception,
+  and the IGCSE pages show a curve of best fit (the graphs station's "When the question asks for a line of best fit").
 - **The line, IA/EE:** means with error bars, then ONE smooth curve or straight line of best fit through the trend
   when biology predicts the shape: the enzyme optimum (rise, then a steep fall) gets a smooth curve, potato osmosis a
   fitted straight line. Point to point only when no shape is expected. (Corrected 25 Sep 2026: Daniel caught
