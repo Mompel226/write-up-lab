@@ -230,10 +230,19 @@
     series: [{ id: 'm', pts: pts(G.temps, G.means), line: 'ruled', extend: [0], extendY: [0] }],
     caption: 'Figure 1. Line graph showing the effect of temperature (20–60 °C) on the mean time taken for amylase to digest starch.'
   });
+  /* points that rise steeply, then reach a plateau, for "Draw a line of best fit" (Daniel, 2 Dec 2026: pupils drew a
+     straight line of best fit through a curve). Pondweed, not pulse rate: no data from an assessed practical. */
+  var Q_FIT = {
+    w: 460, h: 320, pad: { l: 62, r: 16, t: 14, b: 52 },
+    x: { min: 0, max: 6000, step: 1000, minor: 5, label: 'Light intensity / lux' },
+    y: { min: 0, max: 25, step: 5, minor: 5, label: 'Rate of photosynthesis / bubbles per min' },
+    series: [{ id: 'm', pts: [[1000, 6], [2000, 13], [3000, 16], [4000, 18], [5000, 20], [6000, 19]], line: 'none' }],
+    caption: 'Figure 1. Line graph showing the effect of light intensity (1000–6000 lux) on the rate of photosynthesis of pondweed.'
+  };
   var Q_TOUCH = soilsBar({ w: 420, h: 280, bars: { touch: true, items: S.labels.map(function (l, i) { return { label: l, v: S.means[i] }; }) }, caption: 'Figure 2. Bar chart showing the effect of soil type on the mean height of bean seedlings after 21 days.' });
 
   WUL.station({
-    id: 'graphs', keepV: { v: '163q78g', now: '7m4dip', on: '2026-10-07', why: 'wrong options rewritten in the third answers audit (8 Oct 2026)' }, stage: 'show', order: 1, title: 'Graphs', levels: 'gie',
+    id: 'graphs', stage: 'show', order: 1, title: 'Graphs', levels: 'gie',
     job: {
       g: 'Turn the results table into a picture that shows the pattern clearly.',
       i: 'Turn the processed data into a picture that shows the pattern, and how far it can be trusted.',
@@ -366,7 +375,7 @@
       { type: 'compare', lv: 'g', title: 'When the question asks for a line of best fit',
         bad: { plot: FIT_STRAIGHT }, good: { plot: FIT_CURVE },
         badLabel: 'A straight line forced through a curve', goodLabel: 'One smooth curve that follows the points',
-        why: 'A line of best fit follows the pattern of the points. These mean times fall to a minimum at 50 °C and then rise, so a straight line misses most of the points and hides the minimum. Draw one smooth curve through the trend, from the first point to the last. A line of best fit is straight only when the points lie along a straight line, as they do for osmosis in potato.' },
+        why: 'A line of best fit follows the pattern of the points. These mean times fall to a minimum at 50 °C and then rise, so a straight line misses most of the points and hides the minimum. Draw one smooth curve through the trend, from the first point to the last. A line of best fit is straight only when the points lie along a straight line.' },
 
       { type: 'compare', lv: 'ie', title: 'R² = 1.000 proves nothing',
         bad: { plot: POLY }, good: { plot: POLY_FIX },
@@ -542,6 +551,13 @@
           { t: 'Ruled straight lines, point to point, and a line of best fit drawn on top as well.', why: 'Never both kinds of line on one graph. Here, point to point is right, so do not add a line of best fit.' },
           { t: 'Freehand lines from point to point, drawn carefully without a ruler.', why: 'Point to point is right, but the lines must be ruled. Freehand lines lose the mark.' }
         ] },
+      { type: 'choose', lv: 'g', q: 'An exam question gives these results and says: “Draw a line of best fit.” Which line do you draw?', show: { plot: Q_FIT },
+        opts: [
+          { t: 'One smooth curve that rises steeply, then reaches a plateau, with points on both sides of it.', ok: true, why: 'The points rise steeply, then reach a plateau, so the line of best fit is one smooth curve, drawn by hand in one clean, thin stroke. It does not pass through every point: the points are spread evenly on both sides of it.' },
+          { t: 'One ruled straight line from the first point to the last point, as a line of best fit is always straight.', why: 'A line of best fit is not always straight: it follows the pattern of the points. It is straight only when the points lie along a straight line, and these points curve.' },
+          { t: 'One ruled straight line through the middle of the points, with as many points above it as below it.', why: 'Equal numbers of points on both sides is right for points that lie along a straight line. These points curve, so a straight line is too high at both ends and too low in the middle.' },
+          { t: 'Ruled straight lines from each point to the next one, from the first point all the way to the last.', why: 'Ruled lines from point to point join the points of a line graph. This question asks for a line of best fit: one line that shows the trend, not a line through every point.' }
+        ] },
       { type: 'choose', lv: 'ie', q: 'A spreadsheet draws an order-4 polynomial through your five means and reports R² = 1.000. What does this show?',
         opts: [
           { t: 'Nothing: this curve can be bent to pass through any five points.', ok: true, why: 'An order-4 curve can always be made to pass through five points, so R² is always 1.000 for it. Quote R² only for a trend line the data could have missed.' },
@@ -597,7 +613,7 @@
       { term: 'bar chart', forms: ['bar charts', 'bar graph', 'bar graphs'], def: 'A graph of separate bars with gaps, used when the independent variable is categorical.', eg: 'Mean height of seedlings in soils A, B, C and D.' },
       { term: 'histogram', forms: ['histograms'], def: 'A graph of touching bars that shows how often values of a continuous variable fall in each range.', eg: 'The number of holly leaves in each 10 mm length range.' },
       { term: 'scatter graph', forms: ['scatter graphs', 'scatter plot', 'scatter plots', 'scattergram'], def: 'A graph of unjoined points for two variables that were both measured, not set.', eg: 'Arm span against height for 15 students.' },
-      { term: 'line of best fit', forms: ['lines of best fit', 'best-fit line', 'curve of best fit', 'best fit'], def: 'One thin straight line or smooth curve that shows the trend, with the points spread evenly on both sides.', eg: 'A smooth curve through amylase times that fall to a minimum at 50 °C and then rise; a ruled straight line through the potato osmosis points.' },
+      { term: 'line of best fit', forms: ['lines of best fit', 'best-fit line', 'curve of best fit', 'best fit'], def: 'One thin straight line or smooth curve that shows the trend, with the points spread evenly on both sides.', eg: 'A smooth curve through amylase times that fall to a minimum at 50 °C and then rise.' },
       { term: 'extrapolate', forms: ['extrapolated', 'extrapolation', 'extrapolating'], def: 'To extend a line beyond the first or last point, into values that were not measured.', eg: 'Continuing the line to 0 °C, which was never tested.' },
       { term: 'interpolate', forms: ['interpolated', 'interpolation', 'interpolating'], def: 'To read a value from the line between two plotted points.', eg: 'Reading the sucrose concentration at which the change in mass is 0 %.' },
       { term: 'key', forms: ['keys', 'legend'], def: 'A box that shows which symbol or line belongs to each data set on a graph.', eg: 'Solid line = 20 °C; dashed line = 30 °C.' },

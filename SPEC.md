@@ -411,6 +411,11 @@ Biology rules, taught on the Graphs page (rules block, the `axis-start` widget, 
   drawn by hand in one clean, thin stroke (0610 syllabus p. 56: "a single, thin, smooth straight line or curve"; the
   schemes credit a smooth curve). So no IGCSE page says only "use a ruler" or "never freehand" without that exception,
   and the IGCSE pages show a curve of best fit (the graphs station's "When the question asks for a line of best fit").
+  Its practice question (Daniel's "Yes, add one", 2 Dec 2026): "Draw a line of best fit" through pondweed points that
+  rise steeply to a plateau (not pulse rate: no data from an assessed practical). The new question restarted the Graphs
+  part's question-by-question detail (fingerprint 163q78g → xl1pg0; best scores and homework stay), and the part's old
+  `keepV` went with it. The IGCSE word card no longer calls the potato osmosis graph a straight line: its points can
+  bend at the high concentrations, and the Osmosis Lab Report is assessed. Its example is the amylase curve alone.
 - **The line, IA/EE:** means with error bars, then ONE smooth curve or straight line of best fit through the trend
   when biology predicts the shape: the enzyme optimum (rise, then a steep fall) gets a smooth curve, potato osmosis a
   fitted straight line. Point to point only when no shape is expected. (Corrected 25 Sep 2026: Daniel caught
