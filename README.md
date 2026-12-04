@@ -18,7 +18,7 @@ Made by **Dr Daniel Mompel Riera**.
   Mistakes to avoid · Test yourself · Keywords. The top of each part says what it is for and where it goes at
   each level, and a "Compare" bar shows how the part changes from IGCSE to the IA and the EE.
 - **Practise on tools**: build a table, choose the right kind of graph, plot points on graph paper, find the
-  faults in a graph, see error bars change as the data change, choose a statistical test, share out an IA or EE
+  faults in a graph, see error bars change as the data change, choose a statistical test (as the IB's guidance asks: H₀ and H₁ just before each test, Welch's t-test for two groups), share out an IA or EE
   word count, and build a research question, a risk assessment and a reference. Inside a part, a tool with an
   IB version has a switch between its IGCSE and IB versions.
 - **Start from zero** — a route through the parts in order, for a student who has forgotten everything.
